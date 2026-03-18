@@ -8,7 +8,7 @@ namespace JwtWithIdentity.Models.Entities.Concretes
         public string Description { get; set; }
         public bool IsCompleted { get; set; } = false;
 
-
+        public DateTime ExpireDate { get; set; }
         public string UserId { get; set; }
 
 

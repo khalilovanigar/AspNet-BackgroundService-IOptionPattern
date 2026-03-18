@@ -14,48 +14,13 @@ using Serilog;
 using Serilog.Sinks.MSSqlServer;
 using JwtWithIdentity.CustomMiddleware;
 
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 // Add services to the container.
 
 
-
-// ---------------------------------------------
-
-// Loglama 3 yolla ede bilerik:
-
-// 1. Console
-// 2. File
-// 3. DB
-
-// ---------------------------------------------
-
-// --------------------------------------------- 
-
-// Asp uzerinde gelen loglama
-
-
-//builder.Services.AddLogging(c => c.AddConsole());
-
-// ---------------------------------------------
-
-
-// ---------------------------------------------
-
-// Serilog ile loglama, Simple version
-
-// LoggerConfiguration logger = new LoggerConfiguration();
-// 
-// logger.MinimumLevel.Debug();
-// logger.WriteTo.Console();
-// 
-// Log.Logger = logger.CreateLogger();
-
-
-// ---------------------------------------------
-
-// ---------------------------------------------
 
 var template = "[{Timestamp:HH:mm:ss} {Level:u5}] {Message:lj} {EnvironmentName} {ThreadId} {NewLine} {Exception}";
 
@@ -80,6 +45,9 @@ builder.Host.UseSerilog();
 
 // builder.Services.AddHostedService<MyBGService>();
 // builder.Services.AddHostedService<SomeBGService>();
+
+builder.Services.AddHostedService<ToDoBackgroundService>();
+
 
 builder.Services.Configure<JWTConfig>(builder.Configuration.GetSection("JWT"));
 
